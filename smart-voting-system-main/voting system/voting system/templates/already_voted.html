@@ -1,0 +1,12 @@
+<!-- templates/already_voted.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Already Voted</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <h2>{{ user_id }}, you have already voted!</h2>
+    <a href="{{ url_for('index') }}">Go Back</a>
+</body>
+</html>

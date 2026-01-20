@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Vote Submitted</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364] flex items-center justify-center p-6 text-white">
+
+    <div class="bg-[#1e2b38] p-8 rounded-2xl shadow-lg w-full max-w-md text-center">
+        <h1 class="text-3xl font-bold mb-4">🎉 Thank You!</h1>
+        <p class="text-lg text-gray-300 mb-6">{{ user_id }}, your vote has been recorded successfully.</p>
+
+        <a href="{{ url_for('index') }}" class="inline-block bg-white text-[#1e2b38] font-semibold px-6 py-2 rounded-full hover:bg-gray-200 transition">
+            ⬅ Go to Home
+        </a>
+    </div>
+
+</body>
+</html>

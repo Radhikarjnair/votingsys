@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Voter Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364] flex items-center justify-center p-6 text-white">
+
+    <div class="bg-[#1e2b38] p-8 rounded-2xl shadow-lg w-full max-w-lg text-center">
+        <h2 class="text-2xl font-bold mb-6">Welcome, {{ user_id }}</h2>
+
+        {% if vote %}
+            <p class="text-lg mb-4">
+                🗳️ You have already voted for: 
+                <strong class="text-blue-400">{{ vote['candidate'] }}</strong>
+            </p>
+        {% else %}
+            <p class="text-lg mb-4 text-gray-300">You have not voted yet.</p>
+            <a href="{{ url_for('vote_page', user_id=user_id) }}" class="inline-block bg-white text-[#1e2b38] font-semibold px-6 py-2 rounded-full hover:bg-gray-200 transition mb-4">
+                Go to Vote
+            </a>
+        {% endif %}
+
+        <div class="mt-4">
+            <a href="{{ url_for('logout') }}" class="inline-block bg-red-500 text-white font-semibold px-6 py-2 rounded-full hover:bg-red-600 transition">
+                Logout
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

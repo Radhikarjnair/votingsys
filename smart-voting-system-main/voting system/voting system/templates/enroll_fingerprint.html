@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fingerprint Enrollment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Fingerprint Enrollment</h2>
+
+        {% if user_id %}
+            <p class="instruction">
+                Enrolling fingerprint for <strong>{{ user_id }}</strong>. Please place your finger on the scanner.
+            </p>
+
+            <form method="POST" action="{{ url_for('save_fingerprint') }}" class="enroll-form">
+                <input type="hidden" name="user_id" value="{{ user_id }}">
+                <button type="submit" class="btn">Simulate Fingerprint Enrollment</button>
+            </form>
+        {% else %}
+            <p class="instruction">
+                This feature will be implemented after hardware is available. Please provide a valid user ID.
+            </p>
+        {% endif %}
+
+        <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+    </div>
+</body>
+</html>

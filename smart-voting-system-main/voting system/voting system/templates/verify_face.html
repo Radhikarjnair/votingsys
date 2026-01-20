@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Face Verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      min-height: 60vh;
+      padding: 40px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 4px solid #4fc3f7;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 30px;
+      color: #4fc3f7;
+    }
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      border: 2px solid #4fc3f7;
+      border-radius: 10px;
+      background-color: #40405a;
+      color: #4fc3f7;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #0288d1;
+      background-color: #56567a;
+    }
+
+    input[type="submit"] {
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #ffffff;
+      background: #4fc3f7;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #0288d1;
+    }
+
+    .back-link {
+      margin-top: 25px;
+      text-align: center;
+      color: #4fc3f7;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #0288d1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Verify Face</h1>
+    <form method="POST" action="{{ url_for('verify_face') }}">
+      <input type="text" name="user_id" placeholder="Enter your name (user ID)" required>
+      <input type="submit" value="🔍 Verify Face">
+    </form>
+    <a href="{{ url_for('index') }}" class="back-link">⬅ Back to Home</a>
+  </div>
+</body>
+</html>

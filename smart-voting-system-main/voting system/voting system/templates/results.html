@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Voting Results Summary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364] flex items-center justify-center p-6 text-white">
+
+    <div class="bg-[#1e2b38] p-8 rounded-2xl shadow-lg w-full max-w-3xl">
+        <h2 class="text-3xl font-bold mb-6 text-center">Voting Results Summary</h2>
+
+        <div class="overflow-x-auto">
+            <table class="w-full table-auto text-left border-separate border-spacing-y-2">
+                <thead>
+                    <tr class="bg-[#2d3e50] text-white">
+                        <th class="px-4 py-3 rounded-l-lg">Candidate</th>
+                        <th class="px-4 py-3 rounded-r-lg">Votes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for candidate, votes in vote_counts.items() %}
+                    <tr class="bg-[#34495e] hover:bg-[#3f5870] transition">
+                        <td class="px-4 py-2 rounded-l-lg">{{ candidate }}</td>
+                        <td class="px-4 py-2 rounded-r-lg">{{ votes }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-6 text-center">
+            <a href="{{ url_for('dashboard') }}" class="inline-block bg-white text-[#1e2b38] font-semibold px-6 py-2 rounded-full hover:bg-gray-200 transition">
+                ⬅ Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

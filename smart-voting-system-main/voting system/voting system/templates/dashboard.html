@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <h2>Admin Dashboard</h2>
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h4>Total Users Registered</h4>
+                <p>15</p>
+            </div>
+            <div class="dashboard-card">
+                <h4>Total Votes Cast</h4>
+                <p>10</p>
+            </div>
+            <div class="dashboard-card">
+                <h4>Remaining Voters</h4>
+                <p>5</p>
+            </div>
+        </div>
+        <br>
+        <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+    </div>
+</body>
+</html>
